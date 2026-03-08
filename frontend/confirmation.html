@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Confirmation</title>
+<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f0fff0; /* vert clair */
+    color: #000;
+    text-align: center;
+    padding: 50px;
+  }
+  h1 {
+    color: #4CAF50;
+    margin-bottom: 20px;
+  }
+  p {
+    font-size: 20px;
+    margin: 15px 0;
+  }
+  #codeResa {
+    font-weight: bold;
+    color: #1b5e20;
+  }
+  button {
+    background-color: #4CAF50;
+    color: #fff;
+    padding: 10px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
+  }
+  button:hover {
+    background-color: #388e3c;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>✅ Réservation confirmée</h1>
+
+<p>Code réservation: <span id="codeResa">...</span></p>
+
+<a href="index.html"><button>Retour accueil</button></a>
+
+<script>
+  // Récupérer code réservation depuis URL
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get('code');
+
+  // Afficher le code si disponible
+  document.getElementById('codeResa').textContent = code || "N/A";
+</script>
+
+</body>
+</html>

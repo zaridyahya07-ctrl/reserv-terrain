@@ -1,0 +1,97 @@
+/* Couleurs vert/blanc pour tout le site */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0fff0;
+  color: #000;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2 {
+  text-align: center;
+}
+
+.card {
+  display: inline-block;
+  padding: 15px 25px;
+  margin: 10px;
+  background-color: #fff;
+  border: 2px solid #4CAF50;
+  border-radius: 10px;
+  min-width: 100px;
+  text-align: center;
+}
+
+.card button {
+  margin-left: 10px;
+  padding: 5px 10px;
+  background-color: #4CAF50;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.card button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* Chatbot */
+#chatbot {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 300px;
+  height: 400px;
+  background-color: #fff;
+  border: 2px solid #4CAF50;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+#chatMessages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+#chatInput {
+  display: flex;
+}
+
+#chatInput input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px 0 0 5px;
+}
+
+#chatInput button {
+  border-radius: 0 5px 5px 0;
+}
+.card button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.card.reserved {
+  opacity: 0.7;
+  border-color: #999;
+}

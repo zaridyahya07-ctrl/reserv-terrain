@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Terrains</title>
+  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0fff0;
+      color: #000;
+      text-align: center;
+    }
+    h1 { margin-top: 20px; }
+
+    .terrain-card {
+      display: inline-block;
+      padding: 15px 25px;
+      margin: 10px;
+      background-color: #fff;
+      border: 2px solid #4CAF50;
+      border-radius: 10px;
+      min-width: 200px;
+    }
+
+    .terrain-card button {
+      margin-top: 10px;
+      padding: 5px 10px;
+      background-color: #4CAF50;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Terrains</h1>
+
+<div id="terrainsList"></div>
+<p id="message"></p>
+
+<script>
+  // Récupérer le choix de la ville depuis l'URL
+  const params = new URLSearchParams(window.location.search);
+  const ville = params.get('ville'); // exemple: ?ville=Guelmim
+
+  const terrains = [
+    "ملعب القرب لكرة القدم",
+    "Terrain de Proximité ملعب القرب أم لعشار",
+    "ملعب المسيرة",
+    "المركب الرياضي أمحيريش",
+    "ملعب القرب - المصلى",
+    "ملعب القرب دوار اللوح",
+    "ملعب القرب النهضة لكرة القدم",
+    "ملعب الگرامز الرگ الأصفر",
+    "ملعب القرب حي الموحدين"
+  ];
+
+  const terrainsList = document.getElementById("terrainsList");
+  const message = document.getElementById("message");
+
+  if(ville && ville.toLowerCase() === "guelmim") {
+    // Afficher la liste des terrains
+    terrains.forEach(t => {
+      const card = document.createElement("div");
+      card.className = "terrain-card";
+      card.innerHTML = `<strong>${t}</strong><br><button onclick="selectTerrain('${t}')">Choisir</button>`;
+      terrainsList.appendChild(card);
+    });
+  } else {
+    message.textContent = "La liste des terrains n’est disponible que pour Guelmim.";
+  }
+
+  function selectTerrain(nom) {
+    // Redirection vers planning.html avec terrain et ville choisis
+    window.location.href = "planning.html?terrain=" + encodeURIComponent(nom) + "&ville=" + encodeURIComponent(ville);
+  }
+</script>
+
+</body>
+</html>

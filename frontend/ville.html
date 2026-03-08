@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Choisir Ville - Réserv'Terrain</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f0fff0; /* vert clair */
+      color: #2e7d32; /* vert foncé */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 40px;
+    }
+
+    .ville-button {
+      font-size: 1.5em;
+      padding: 20px 50px;
+      margin: 15px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 2px 2px 5px #aaa;
+      transition: all 0.2s ease;
+    }
+
+    .ville-button:hover {
+      transform: scale(1.05);
+      background-color: #388e3c;
+    }
+
+    #customVille {
+      margin-top: 20px;
+      font-size: 1.2em;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #4CAF50;
+    }
+
+    #validerCustom {
+      font-size: 1.2em;
+      padding: 10px 20px;
+      margin-left: 10px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #validerCustom:hover {
+      background-color: #388e3c;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Choisissez votre ville</h1>
+
+  <button class="ville-button" onclick="allerTerrains('Guelmim')">Guelmim</button>
+  
+
+  <div>
+    <input type="text" id="customVille" placeholder="Autre ville...">
+    <button id="validerCustom" onclick="allerTerrainsCustom()">Valider</button>
+  </div>
+
+  <script>
+    function allerTerrains(ville) {
+      // Rediriger vers la page terrains avec la ville choisie
+      window.location.href = "terrains.html?ville=" + encodeURIComponent(ville);
+    }
+
+    function allerTerrainsCustom() {
+      const ville = document.getElementById('customVille').value.trim();
+      if(ville === "") {
+        alert("Veuillez saisir une ville !");
+        return;
+      }
+      allerTerrains(ville);
+    }
+  </script>
+
+</body>
+</html>

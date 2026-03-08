@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Planning</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0fff0;
+      color: #000;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    .card {
+      display: inline-block;
+      padding: 15px 25px;
+      margin: 10px;
+      background-color: #fff;
+      border: 2px solid #4CAF50;
+      border-radius: 10px;
+      min-width: 130px;
+      transition: background-color 0.3s;
+    }
+
+    .card.selected {
+      background-color: #4CAF50;
+      color: #fff;
+    }
+
+    .card.reserved {
+      opacity: 0.6;
+      border-color: #999;
+      background-color: #f5f5f5;
+    }
+
+    .card button {
+      margin-left: 10px;
+      padding: 5px 10px;
+      background-color: #4CAF50;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .card button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+
+    #continueBtn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #datePicker {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Choisir la date et l'heure</h1>
+
+<input type="date" id="datePicker" min="">
+<div id="planning"></div>
+
+<button id="continueBtn" onclick="allerPaiement()">Continuer</button>
+
+<script>
+document.getElementById("datePicker").min = new Date().toISOString().split("T")[0];
+
+let horaires = {};
+let selection = null;
+
+function initHoraires() {
+  horaires = {};
+  for (let h = 8; h <= 24; h++) {
+    let hour = (h === 24 ? "00" : (h < 10 ? "0" + h : h));
+    horaires[hour + ":00"] = true;
+  }
+  selection = null;
+}
+
+async function chargerHorairesReserves() {
+  const dateChoisie = document.getElementById("datePicker").value;
+  const params = new URLSearchParams(window.location.search);
+  const terrain = params.get("terrain");
+
+  initHoraires();
+
+  if (!dateChoisie || !terrain) {
+    afficherPlanning();
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      "http://127.0.0.1:3000/api/planning?terrain=" +
+      encodeURIComponent(terrain) +
+      "&date=" +
+      encodeURIComponent(dateChoisie)
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Erreur serveur");
+    }
+
+    data.forEach((item) => {
+      if (horaires[item.horaire] !== undefined) {
+        horaires[item.horaire] = false;
+      }
+    });
+
+    afficherPlanning();
+  } catch (error) {
+    console.error("Erreur chargement planning:", error);
+    afficherPlanning();
+  }
+}
+
+function afficherPlanning() {
+  const planningDiv = document.getElementById("planning");
+  planningDiv.innerHTML = "";
+
+  for (const h in horaires) {
+    const dispo = horaires[h];
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    if (!dispo) {
+      card.classList.add("reserved");
+    }
+
+    if (selection === h) {
+      card.classList.add("selected");
+    }
+
+    const label = document.createElement("span");
+    label.textContent = dispo ? h : h + " (Réservé)";
+    card.appendChild(label);
+
+    const btn = document.createElement("button");
+    btn.textContent = dispo ? "+" : "X";
+    btn.disabled = !dispo;
+    btn.onclick = () => reserver(h);
+
+    card.appendChild(btn);
+    planningDiv.appendChild(card);
+  }
+}
+
+function reserver(h) {
+  const dateChoisie = document.getElementById("datePicker").value;
+
+  if (dateChoisie === "") {
+    alert("Veuillez choisir une date !");
+    return;
+  }
+
+  if (!horaires[h]) {
+    alert("Ce créneau est déjà réservé.");
+    return;
+  }
+
+  selection = h;
+  afficherPlanning();
+}
+
+function allerPaiement() {
+  const dateChoisie = document.getElementById("datePicker").value;
+
+  if (dateChoisie === "") {
+    alert("Veuillez choisir une date !");
+    return;
+  }
+
+  if (selection === null) {
+    alert("Veuillez choisir un horaire avant de continuer !");
+    return;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const terrain = params.get("terrain");
+  const ville = params.get("ville");
+
+  if (!terrain || !ville) {
+    alert("Terrain ou ville manquant dans l'URL !");
+    return;
+  }
+
+  window.location.href =
+    "paiement.html?terrain=" + encodeURIComponent(terrain) +
+    "&ville=" + encodeURIComponent(ville) +
+    "&date=" + encodeURIComponent(dateChoisie) +
+    "&horaire=" + encodeURIComponent(selection);
+}
+
+document.getElementById("datePicker").addEventListener("change", chargerHorairesReserves);
+
+initHoraires();
+afficherPlanning();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Bienvenue - Réserv'Terrain</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f0fff0; /* vert clair */
+      color: #2e7d32; /* vert foncé */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 4em;
+      margin: 0 0 20px 0;
+      text-shadow: 1px 1px #fff;
+    }
+
+    p {
+      font-size: 1.5em;
+      margin: 0 0 40px 0;
+    }
+
+    #tapButton {
+      font-size: 1.2em;
+      padding: 15px 30px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 2px 2px 5px #aaa;
+      transition: all 0.2s ease;
+    }
+
+    #tapButton:hover {
+      transform: scale(1.05);
+      background-color: #388e3c;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Bienvenue sur Réserv'Terrain</h1>
+  <p>Réservez facilement vos terrains de sport préférés !</p>
+
+  <button id="tapButton" onclick="suivre()">Taper pour suivre</button>
+
+  <script>
+    function suivre() {
+      // Rediriger vers la page de choix de ville
+      window.location.href = "ville.html";
+    }
+  </script>
+
+</body>
+</html>
